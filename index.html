@@ -3,18 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SUARA v2.0 — Sistem Unit Arsip &amp; Registrasi Administrasi KPU Kota Sungai Penuh">
   <title>SUARA v2.0 • KPU Kota Sungai Penuh</title>
+  <link rel="icon" href="https://www.kpu.go.id/images/1627539868logo-kpu.png">
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #F6F5F3; }
-    iframe { width: 100%; height: 100dvh; border: 0; display: block; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #F6F5F3;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    #appFrame {
+      position: fixed; inset: 0; width: 100%; height: 100dvh;
+      border: 0; display: block; background: #F6F5F3;
+    }
+    #splash {
+      position: fixed; inset: 0; z-index: 10;
+      display: grid; place-items: center; text-align: center; padding: 24px;
+      background: radial-gradient(ellipse 75% 50% at 95% 0%, rgba(235, 209, 151, 0.28), transparent 60%), #F6F5F3;
+      color: #3D0C1B; transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .card {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 28px 34px; border-radius: 22px; background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(126, 25, 50, 0.14);
+      box-shadow: 0 24px 54px -14px rgba(45, 14, 24, 0.22);
+      max-width: 340px; width: 100%;
+    }
+    @keyframes envFlap { 0%, 100% { transform: rotateX(0deg); z-index: 4; } 28%, 68% { transform: rotateX(-168deg); z-index: 1; } }
+    @keyframes envLetter { 0%, 18%, 82%, 100% { transform: translate(-50%, 6px); } 42%, 58% { transform: translate(-50%, -18px); } }
+    .env { position: relative; width: 72px; height: 48px; margin-top: 12px; perspective: 320px; }
+    .envBack { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(155deg, #561024, #3C0A19); }
+    .envLetter {
+      position: absolute; left: 50%; top: 4px; width: 54px; height: 40px; z-index: 2;
+      transform: translate(-50%, 6px); background: linear-gradient(180deg, #FFFDF9, #FBF2DE);
+      border: 1.5px solid #D9B468; border-radius: 6px; padding: 8px 8px 0;
+      display: flex; flex-direction: column; gap: 4px;
+      animation: envLetter 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .envLetter i { display: block; height: 3px; border-radius: 2px; background: rgba(126, 25, 50, 0.35); }
+    .envLetter i:nth-child(1) { width: 58%; background: #C69643; }
+    .envLetter i:nth-child(3) { width: 74%; }
+    .envFront { position: absolute; inset: 0; z-index: 3; border-radius: 0 0 8px 8px; overflow: hidden; }
+    .envFront::before {
+      content: ""; position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+      border-left: 36px solid #7E1932; border-right: 36px solid #8F1F3C;
+      border-top: 25px solid transparent; border-bottom: 23px solid #6B142A;
+    }
+    .envFront::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px;
+      background: linear-gradient(90deg, #C69643, #F5D99D, #C69643);
+    }
+    .envFlap {
+      position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 4;
+      border-left: 36px solid transparent; border-right: 36px solid transparent;
+      border-top: 27px solid #A42746; transform-origin: top center;
+      animation: envFlap 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    h1 { margin: 4px 0 0; font-size: 19px; letter-spacing: 0.08em; color: #7E1932; }
+    p { margin: 0; font-size: 13.5px; color: #57534E; }
+    #fallback {
+      display: none; margin-top: 6px; padding: 9px 16px; border-radius: 10px;
+      background: #7E1932; color: #FFF; text-decoration: none; font-size: 13.5px; font-weight: 600;
+    }
   </style>
 </head>
 <body>
+  <div id="splash" role="status" aria-live="polite">
+    <div class="card">
+      <div class="env" aria-hidden="true">
+        <div class="envBack"></div>
+        <div class="envLetter"><i></i><i></i><i></i></div>
+        <div class="envFront"></div>
+        <div class="envFlap"></div>
+      </div>
+      <h1>SUARA v2.0</h1>
+      <p>Memuat aplikasi KPU Kota Sungai Penuh…</p>
+      <a id="fallback" href="URL_WEB_APP_GAS_ANDA" target="_top">Buka langsung jika belum muncul</a>
+    </div>
+  </div>
+
+  <!-- GANTI URL_WEB_APP_GAS_ANDA DI BAWAH INI DENGAN URL /exec DEPLOYMENT GAS ANDA -->
   <iframe
-    src="https://script.google.com/macros/s/AKfycbymqpepXnlLTWG0-wpXIbTs2F5UI8KZAMe9FIsJNCg9PYlS-ZzRA4UfekOHqPhw3kdMHg/exec"
+    id="appFrame"
+    src="URL_WEB_APP_GAS_ANDA"
     title="SUARA v2.0 • KPU Kota Sungai Penuh"
     allow="clipboard-read; clipboard-write; fullscreen"
     referrerpolicy="no-referrer">
   </iframe>
+
+  <script>
+    const frame = document.getElementById('appFrame');
+    const splash = document.getElementById('splash');
+    const fallback = document.getElementById('fallback');
+    frame.addEventListener('load', () => splash.classList.add('hide'));
+    setTimeout(() => {
+      if (!splash.classList.contains('hide')) fallback.style.display = 'inline-block';
+    }, 8000);
+  </script>
 </body>
 </html>
